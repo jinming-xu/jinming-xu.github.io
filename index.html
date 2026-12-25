@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jinming Xu — Systems &amp; Platform Architect</title>
+<meta name="description" content="Jinming Xu, PhD, PE — multidisciplinary systems and platform architect working across automotive power electronics, functional safety, robotics and offshore engineering.">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --ink: #1c1d1f;
+    --muted: #63666b;
+    --line: #e3e0d8;
+    --accent: #1f5f8b;
+    --card: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141518;
+      --ink: #e8e6e1;
+      --muted: #9a9ca1;
+      --line: #2b2d31;
+      --accent: #7fb6dc;
+      --card: #1b1c20;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; gap: 1.4rem; align-items: center; padding-block: .8rem; flex-wrap: wrap; }
+  nav .brand { font-weight: 650; color: var(--ink); margin-right: auto; }
+  nav a:not(.brand) { color: var(--muted); font-size: .92rem; }
+  nav a:not(.brand):hover { color: var(--ink); text-decoration: none; }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding-inline: 1.5rem; }
+
+  header.hero { padding: 5.5rem 0 3.5rem; }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1.05; margin: 0 0 .6rem; letter-spacing: -.02em; }
+  .hero .creds { color: var(--muted); font-size: 1.05rem; margin: 0 0 1.6rem; }
+  .hero p.lede { font-size: 1.25rem; max-width: 40rem; margin: 0 0 1.8rem; }
+  .pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+  .pill { border: 1px solid var(--line); border-radius: 999px; padding: .25rem .8rem; font-size: .88rem; color: var(--muted); background: var(--card); }
+  .links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: .55rem 1.1rem; border-radius: 8px; border: 1px solid var(--accent); font-weight: 550; font-size: .95rem; }
+  .btn.primary { background: var(--accent); color: var(--bg); }
+  .btn:hover { text-decoration: none; opacity: .88; }
+
+  section { padding: 3rem 0; border-top: 1px solid var(--line); }
+  section h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin: 0 0 1.6rem; font-weight: 650; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem 1.3rem; }
+  .card h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  .item { display: grid; grid-template-columns: 9rem 1fr; gap: 1.2rem; padding: .9rem 0; }
+  .item + .item { border-top: 1px dashed var(--line); }
+  .item .when { color: var(--muted); font-size: .9rem; padding-top: .15rem; font-variant-numeric: tabular-nums; }
+  .item h3 { margin: 0; font-size: 1.05rem; }
+  .item .org { color: var(--muted); font-size: .95rem; }
+  .item p { margin: .35rem 0 0; font-size: .96rem; }
+  @media (max-width: 600px) {
+    .item { grid-template-columns: 1fr; gap: .2rem; }
+  }
+
+  footer { padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">Jinming Xu</a>
+    <a href="#focus">Focus</a>
+    <a href="#path">Path</a>
+    <a href="#credentials">Credentials</a>
+    <a href="#publications">Publications</a>
+    <a href="#community">Community</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Jinming Xu</h1>
+    <p class="creds">PhD, Mechanical Engineering · Licensed Professional Engineer · Detroit Metropolitan Area</p>
+    <p class="lede">A multidisciplinary systems and platform architect who works where mechanical, electrical and software engineering meet: vehicle power electronics, functional safety, robotics and, before that, offshore structures.</p>
+    <div class="pills">
+      <span class="pill">Systems architecture</span>
+      <span class="pill">Power electronics</span>
+      <span class="pill">Functional safety · ISO 26262</span>
+      <span class="pill">Design for Six Sigma</span>
+      <span class="pill">Robotics · ROS 2</span>
+      <span class="pill">CFD &amp; structural analysis</span>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="https://www.linkedin.com/in/jinmingxu/">LinkedIn</a>
+      <a class="btn" href="https://github.com/PhilerXu">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="focus">
+  <div class="wrap">
+    <h2>Focus areas</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Vehicle power systems</h3>
+        <p>Power module health monitoring and electrified vehicle architecture. IEEE APEC paper reviewer.</p>
+      </div>
+      <div class="card">
+        <h3>Functional safety</h3>
+        <p>Certified Automotive Functional Safety Professional (SGS-TÜV Saar), applying safety engineering to platform design.</p>
+      </div>
+      <div class="card">
+        <h3>Robotics</h3>
+        <p>Mobile robot platforms and visual-inertial odometry, plus years of coaching student robotics teams.</p>
+      </div>
+      <div class="card">
+        <h3>Offshore &amp; mechanical engineering</h3>
+        <p>Riser systems, stress joints, subsea foundations and turbomachinery seal leakage modeling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap">
+    <h2>Career path</h2>
+    <!-- Add specific roles, employers and dates here; the public LinkedIn page does not show them. -->
+    <div class="item">
+      <div class="when">Present</div>
+      <div>
+        <h3>Automotive systems &amp; platform architecture</h3>
+        <div class="org">Detroit Metropolitan Area, Michigan</div>
+        <p>Vehicle power electronics, power module health monitoring, functional safety and robotics platforms.</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">Earlier</div>
+      <div>
+        <h3>Offshore engineering</h3>
+        <div class="org">Houston, Texas · London</div>
+        <p>Deepwater riser and foundation engineering, including pull tube stress joint design and plate mudmat design.</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2001 – 2005</div>
+      <div>
+        <h3>Graduate research, Texas A&amp;M University</h3>
+        <div class="org">College Station, Texas</div>
+        <p>CFD investigation of how operating damage to labyrinth seals affects seal leakage and wheelspace hot-gas ingress. ASME student member; Vice President, Chinese Christian Mandarin Fellowship.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="credentials">
+  <div class="wrap">
+    <h2>Licenses &amp; certifications</h2>
+    <div class="item">
+      <div class="when">2024 – 2029</div>
+      <div>
+        <h3>Automotive Functional Safety Professional (AFSP)</h3>
+        <div class="org">SGS-TÜV Saar</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2022</div>
+      <div>
+        <h3>Design for Six Sigma, Black Belt</h3>
+        <div class="org">General Motors</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2009</div>
+      <div>
+        <h3>Licensed Professional Engineer</h3>
+        <div class="org">Texas Board of Professional Engineers · License 105218</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <h2>Publications &amp; patents</h2>
+    <div class="item">
+      <div class="when">2023</div>
+      <div>
+        <h3>Vehicle systems and related power module health monitoring methods</h3>
+        <div class="org">US Patent 11,609,279 B1</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2015</div>
+      <div>
+        <h3>Pull Tube Stress Joint: Design for Repair on Existing Pull Tube Stress Joint and Alternative Design for New Construction</h3>
+        <div class="org">Deep Offshore Technology International</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2010</div>
+      <div>
+        <h3>How to improve plate mudmat design efficiency and quality</h3>
+        <div class="org">Oil Online · with Paul Schank and Ray Young</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2005</div>
+      <div>
+        <h3>Predicted Leakage Effect of Rub-Groove Downstream Wall Angle for Abradable Stepped Labyrinth Seals</h3>
+        <div class="org">STLE Tribology Transactions</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="community">
+  <div class="wrap">
+    <h2>Community</h2>
+    <div class="item">
+      <div class="when">2017 – now</div>
+      <div>
+        <h3>Robotics coach, mentor, judge &amp; referee</h3>
+        <div class="org">Troy School District</div>
+        <p>Coached a VEX Robotics Competition team (2018–19), refereed tournaments and judged at the 2018 World Championship, mentored an FTC team (2019–20), and coached a middle school ROS/ROS 2 team (2023–24).</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2023 – now</div>
+      <div>
+        <h3>Paper reviewer, Applied Power Electronics Conference</h3>
+        <div class="org">IEEE</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2018 – 2022</div>
+      <div>
+        <h3>Kids program leader</h3>
+        <div class="org">Woodside Bible Church</div>
+        <p>Weekly adult leader for the children's ministry.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Jinming Xu · <a href="https://www.linkedin.com/in/jinmingxu/">LinkedIn</a></div>
+</footer>
+
+</body>
+</html>
