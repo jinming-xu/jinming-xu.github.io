@@ -12,7 +12,6 @@
 <nav>
   <div class="wrap">
     <a class="brand" href="#">Jinming Xu</a>
-    <a href="#grassvio">GrassVIO</a>
     <a href="#robotics">Robotics</a>
     <a href="#power">Power electronics</a>
     <a href="#mechanical">Mechanical</a>
@@ -53,12 +52,16 @@
 
 <main>
 
-<!-- ============ FEATURED: GRASSVIO ============ -->
-<section id="grassvio">
+
+<!-- ============ ROBOTICS ============ -->
+<section id="robotics" class="domain-sec robot">
   <div class="wrap">
-    <div class="feature">
+    <h2>Robotics &amp; autonomous systems</h2>
+    <p class="intro">Bringing together perception, edge compute and real-time motion control, from PCB layout to ROS 2.</p>
+
+    <div class="feature" id="grassvio">
       <p class="kicker">Featured project · Fall 2026</p>
-      <h2>GrassVIO: can a camera alone guide an autonomous lawn mower?</h2>
+      <h3 class="feature-title">GrassVIO: can a camera alone guide an autonomous lawn mower?</h3>
       <p>Autonomous lawn mowers are expensive, mostly because they rely on costly sensor suites. Our team at UW–Madison wanted to find out whether a low-cost camera and IMU could handle navigation by themselves on one of the hardest surfaces for vision: grass. Lawns are full of repetitive texture, blades that move in the wind, and light that keeps changing.</p>
       <p>I led the four-person team. We recorded 54 outdoor sessions with a low-mounted RealSense D455f, built a modular Python pipeline to measure which visual features stay reliable on grass, and benchmarked established VIO systems (OpenVINS, ORB-SLAM3) through ROS 2 replay in Docker.</p>
       <div class="video">
@@ -71,14 +74,7 @@
         <a class="btn" href="https://github.com/donkey0322/GrassVIO/blob/main/report/midterm.pdf">Report (PDF)</a>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- ============ ROBOTICS ============ -->
-<section id="robotics" class="domain-sec robot">
-  <div class="wrap">
-    <h2>Robotics &amp; autonomous systems</h2>
-    <p class="intro">Bringing together perception, edge compute and real-time motion control, from PCB layout to ROS 2.</p>
 
     <div class="item">
       <div class="when">2023 – 2026</div>
@@ -97,22 +93,6 @@
         <p class="org" style="margin-top:.6rem">Thanks to the Infineon IMR team for technical support, the Troy Rex Robotics team for mechanical CAD, and Hughes Electronics for sponsoring SMT assembly.</p>
         <div class="refs">
           <a href="https://www.youtube.com/watch?v=YmhTDOwL-zs">Mobile-base demo</a><a href="https://community.infineon.com/t5/Robotics/IMR-DEMO-IMR-JONX-CRBO-V3-Board/td-p/1189089">Infineon forum discussion</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="item">
-      <div class="when">Sep – Dec 2026</div>
-      <div>
-        <h3>GrassVIO: vegetation-aware visual-inertial odometry</h3>
-        <div class="org">Team project lead · University of Wisconsin–Madison</div>
-        <ul>
-          <li>Led a four-person team studying low-mounted outdoor VIO under repetitive grass texture, wind-blown vegetation and changing light.</li>
-          <li>Architected a modular Python pipeline for RealSense D455f RGB-D/IMU recordings, feature stability and pose estimation.</li>
-          <li>Team built ROS 2 timestamped replay, Dockerized OpenVINS / ORB-SLAM3 benchmarks and a common trajectory format across 54 indexed recordings.</li>
-        </ul>
-        <div class="refs">
-          <a href="https://donkey0322.github.io/GrassVIO/">Project site</a><a href="https://github.com/donkey0322/GrassVIO">GitHub</a><a href="https://github.com/donkey0322/GrassVIO/blob/main/report/midterm.pdf">Midterm report</a>
         </div>
       </div>
     </div>

@@ -100,9 +100,9 @@ h4.sub { font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; co
 footer { padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 
 /* featured project */
-.feature { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--robot); border-radius: 14px; padding: 1.6rem 1.6rem 1.4rem; }
+.feature { margin-bottom: 1.2rem; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--robot); border-radius: 14px; padding: 1.6rem 1.6rem 1.4rem; }
 .feature .kicker { font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; color: var(--robot); font-weight: 700; margin: 0 0 .4rem; }
-.feature h2 { font-size: 1.6rem; margin: 0 0 .6rem; letter-spacing: -.01em; line-height: 1.25; }
+.feature h2, .feature .feature-title { font-size: 1.6rem; margin: 0 0 .6rem; letter-spacing: -.01em; line-height: 1.25; }
 .feature p { margin: 0 0 .9rem; }
 .video { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; margin: 1.2rem 0; background: #000; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
