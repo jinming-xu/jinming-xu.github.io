@@ -5,120 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jinming Xu, PhD, PE — Systems &amp; Platform Architect</title>
 <meta name="description" content="Jinming Xu, PhD, PE: systems and platform architect with 20 years across robotics, power electronics and multiphysics mechanical engineering.">
-<style>
-  :root {
-    --bg: #fbfaf7;
-    --ink: #1c1d1f;
-    --muted: #5f6368;
-    --line: #e3e0d8;
-    --accent: #1f5f8b;
-    --card: #ffffff;
-    --robot: #2f7d5b;
-    --power: #b5612a;
-    --mech: #1f5f8b;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #141518;
-      --ink: #e8e6e1;
-      --muted: #9a9ca1;
-      --line: #2b2d31;
-      --accent: #7fb6dc;
-      --card: #1b1c20;
-      --robot: #6cc49c;
-      --power: #e7995f;
-      --mech: #7fb6dc;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-
-  nav {
-    position: sticky; top: 0; z-index: 10;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  nav .wrap { display: flex; gap: 1.2rem; align-items: center; padding-block: .75rem; flex-wrap: wrap; }
-  nav .brand { font-weight: 650; color: var(--ink); margin-right: auto; }
-  nav a:not(.brand) { color: var(--muted); font-size: .9rem; }
-  nav a:not(.brand):hover { color: var(--ink); text-decoration: none; }
-
-  .wrap { max-width: 900px; margin: 0 auto; padding-inline: 1.5rem; }
-
-  header.hero { padding: 5rem 0 3rem; }
-  .hero h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1.05; margin: 0 0 .5rem; letter-spacing: -.02em; }
-  .hero h1 small { font-size: .45em; font-weight: 500; color: var(--muted); letter-spacing: 0; }
-  .hero .role { font-size: 1.15rem; font-weight: 600; margin: 0 0 .2rem; }
-  .hero .where { color: var(--muted); margin: 0 0 1.5rem; }
-  .hero p.lede { font-size: 1.15rem; max-width: 44rem; margin: 0 0 2rem; }
-  .links { display: flex; gap: .8rem; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: .5rem 1.05rem; border-radius: 8px; border: 1px solid var(--accent); font-weight: 550; font-size: .95rem; }
-  .btn.primary { background: var(--accent); color: var(--bg); }
-  .btn:hover { text-decoration: none; opacity: .88; }
-
-  .domains { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
-  .domain {
-    display: block; color: var(--ink);
-    background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c);
-    border-radius: 12px; padding: 1.1rem 1.2rem;
-  }
-  .domain:hover { text-decoration: none; border-color: var(--c); }
-  .domain h3 { margin: 0 0 .3rem; font-size: 1.05rem; color: var(--c); }
-  .domain p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.5; }
-  .robot { --c: var(--robot); }
-  .power { --c: var(--power); }
-  .mech  { --c: var(--mech); }
-
-  section { padding: 3rem 0; border-top: 1px solid var(--line); }
-  section > .wrap > h2 { font-size: 1.6rem; margin: 0 0 .3rem; letter-spacing: -.01em; }
-  section.domain-sec > .wrap > h2 { color: var(--c); }
-  section .intro { color: var(--muted); margin: 0 0 1.8rem; max-width: 46rem; }
-  h4.sub { font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin: 2.2rem 0 .6rem; font-weight: 650; }
-
-  .item { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.2rem; padding: 1rem 0; }
-  .item + .item { border-top: 1px dashed var(--line); }
-  .item .when { color: var(--muted); font-size: .88rem; padding-top: .15rem; font-variant-numeric: tabular-nums; }
-  .item h3 { margin: 0; font-size: 1.04rem; line-height: 1.4; }
-  .item .org { color: var(--muted); font-size: .93rem; }
-  .item p { margin: .35rem 0 0; font-size: .95rem; }
-  .item ul { margin: .45rem 0 0; padding-left: 1.1rem; font-size: .95rem; }
-  .item li + li { margin-top: .25rem; }
-  .item .refs { margin-top: .45rem; font-size: .88rem; }
-  .item .refs a + a::before { content: "·"; color: var(--muted); margin: 0 .45rem; }
-  @media (max-width: 640px) {
-    .item { grid-template-columns: 1fr; gap: .2rem; }
-  }
-
-  .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
-  .tag { border: 1px solid var(--line); border-radius: 999px; padding: .1rem .65rem; font-size: .82rem; color: var(--muted); background: var(--card); }
-
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.4rem 2rem; }
-  .skills h3 { margin: 0 0 .2rem; font-size: 1rem; }
-  .skills p { margin: 0; color: var(--muted); font-size: .93rem; }
-
-  footer { padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <nav>
   <div class="wrap">
     <a class="brand" href="#">Jinming Xu</a>
+    <a href="#grassvio">GrassVIO</a>
     <a href="#robotics">Robotics</a>
     <a href="#power">Power electronics</a>
     <a href="#mechanical">Mechanical</a>
     <a href="#experience">Experience</a>
     <a href="#publications">Publications</a>
     <a href="#education">Education</a>
+    <a href="hobbies.html">Hobbies</a>
   </div>
 </nav>
 
@@ -152,6 +53,27 @@
 
 <main>
 
+<!-- ============ FEATURED: GRASSVIO ============ -->
+<section id="grassvio">
+  <div class="wrap">
+    <div class="feature">
+      <p class="kicker">Featured project · Fall 2026</p>
+      <h2>GrassVIO: can a camera alone guide an autonomous lawn mower?</h2>
+      <p>Autonomous lawn mowers are expensive, mostly because they rely on costly sensor suites. Our team at UW–Madison wanted to find out whether a low-cost camera and IMU could handle navigation by themselves on one of the hardest surfaces for vision: grass. Lawns are full of repetitive texture, blades that move in the wind, and light that keeps changing.</p>
+      <p>I led the four-person team. We recorded 54 outdoor sessions with a low-mounted RealSense D455f, built a modular Python pipeline to measure which visual features stay reliable on grass, and benchmarked established VIO systems (OpenVINS, ORB-SLAM3) through ROS 2 replay in Docker.</p>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/1yMPMNlYTVw" title="GrassVIO project presentation" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="https://donkey0322.github.io/GrassVIO/">Project website</a>
+        <a class="btn" href="https://youtu.be/1yMPMNlYTVw">Watch on YouTube</a>
+        <a class="btn" href="https://github.com/donkey0322/GrassVIO">GitHub</a>
+        <a class="btn" href="https://github.com/donkey0322/GrassVIO/blob/main/report/midterm.pdf">Report (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ ROBOTICS ============ -->
 <section id="robotics" class="domain-sec robot">
   <div class="wrap">
@@ -161,14 +83,18 @@
     <div class="item">
       <div class="when">2023 – 2026</div>
       <div>
-        <h3>Compact AI-enabled robot on Infineon's IMR platform</h3>
-        <div class="org">Troy Rex Robotics</div>
+        <h3>From reference design to competitive robot: four motors, half the footprint</h3>
+        <div class="org">Built while mentoring the Troy Rex high school robotics team · Infineon IMR platform</div>
+        <p>Can a motor-control reference platform become a compact, AI-enabled system that fits the tight packaging of competition robotics? The result is a four-wheel Mecanum mobile base with modular motor controllers, NVIDIA Jetson compute and an Intel RealSense D455f RGB-D camera.</p>
         <ul>
-          <li>Redesigned Infineon's two-motor IMR reference motherboard as a four-motor platform with about 50% smaller required board footprint; also built a single-motor development PCBA.</li>
-          <li>Integrated NVIDIA Jetson compute with distributed real-time BLDC field-oriented controllers; verified 1 Mbps CAN via SocketCAN and four-motor operation.</li>
-          <li>Designed multilayer PCBAs in Altium for motor control, sensing, power distribution and CAN/CAN-FD; handled fabrication, SMT assembly and bench bring-up.</li>
-          <li>Modified FOC firmware to capture high-rate encoder data and CAN telemetry; built Python FFT and rotor-synchronous order analysis for speed-ripple diagnostics.</li>
+          <li><strong>Compact four-motor architecture:</strong> redesigned Infineon's two-motor motherboard to carry four motor controllers. One board replaces two, doubling motor-control density and cutting the required footprint by about 50%.</li>
+          <li><strong>AI-enabled computing:</strong> replaced the original main compute board with an NVIDIA Jetson for embedded AI, perception and future autonomous navigation; verified 1 Mbps CAN via SocketCAN and four-motor operation.</li>
+          <li><strong>Competition-friendly mounting:</strong> added six mounting holes that match the 8 mm grid of FIRST U-channels, so the board bolts directly into modular competition structures.</li>
+          <li><strong>Single-motor development platform:</strong> a dedicated mini-motherboard, taken from a hand-wired prototype to a custom PCBA, for firmware testing and motor characterization.</li>
+          <li><strong>Firmware and diagnostics:</strong> modified the FOC firmware to capture high-rate encoder data and CAN telemetry, then built Python FFT and rotor-synchronous order analysis of speed ripple.</li>
+          <li>Further work includes customized motor-drive boards and battery management system (BMS) motherboards.</li>
         </ul>
+        <p class="org" style="margin-top:.6rem">Thanks to the Infineon IMR team for technical support, the Troy Rex Robotics team for mechanical CAD, and Hughes Electronics for sponsoring SMT assembly.</p>
         <div class="refs">
           <a href="https://www.youtube.com/watch?v=YmhTDOwL-zs">Mobile-base demo</a><a href="https://community.infineon.com/t5/Robotics/IMR-DEMO-IMR-JONX-CRBO-V3-Board/td-p/1189089">Infineon forum discussion</a>
         </div>
