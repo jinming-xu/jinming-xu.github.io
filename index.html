@@ -3,16 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jinming Xu — Systems &amp; Platform Architect</title>
-<meta name="description" content="Jinming Xu, PhD, PE — multidisciplinary systems and platform architect working across automotive power electronics, functional safety, robotics and offshore engineering.">
+<title>Jinming Xu, PhD, PE — Systems &amp; Platform Architect</title>
+<meta name="description" content="Jinming Xu, PhD, PE: systems and platform architect with 20 years across robotics, power electronics and multiphysics mechanical engineering.">
 <style>
   :root {
     --bg: #fbfaf7;
     --ink: #1c1d1f;
-    --muted: #63666b;
+    --muted: #5f6368;
     --line: #e3e0d8;
     --accent: #1f5f8b;
     --card: #ffffff;
+    --robot: #2f7d5b;
+    --power: #b5612a;
+    --mech: #1f5f8b;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -22,10 +25,13 @@
       --line: #2b2d31;
       --accent: #7fb6dc;
       --card: #1b1c20;
+      --robot: #6cc49c;
+      --power: #e7995f;
+      --mech: #7fb6dc;
     }
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
   body {
     margin: 0;
     background: var(--bg);
@@ -41,41 +47,63 @@
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
   }
-  nav .wrap { display: flex; gap: 1.4rem; align-items: center; padding-block: .8rem; flex-wrap: wrap; }
+  nav .wrap { display: flex; gap: 1.2rem; align-items: center; padding-block: .75rem; flex-wrap: wrap; }
   nav .brand { font-weight: 650; color: var(--ink); margin-right: auto; }
-  nav a:not(.brand) { color: var(--muted); font-size: .92rem; }
+  nav a:not(.brand) { color: var(--muted); font-size: .9rem; }
   nav a:not(.brand):hover { color: var(--ink); text-decoration: none; }
 
-  .wrap { max-width: 860px; margin: 0 auto; padding-inline: 1.5rem; }
+  .wrap { max-width: 900px; margin: 0 auto; padding-inline: 1.5rem; }
 
-  header.hero { padding: 5.5rem 0 3.5rem; }
-  .hero h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1.05; margin: 0 0 .6rem; letter-spacing: -.02em; }
-  .hero .creds { color: var(--muted); font-size: 1.05rem; margin: 0 0 1.6rem; }
-  .hero p.lede { font-size: 1.25rem; max-width: 40rem; margin: 0 0 1.8rem; }
-  .pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
-  .pill { border: 1px solid var(--line); border-radius: 999px; padding: .25rem .8rem; font-size: .88rem; color: var(--muted); background: var(--card); }
-  .links { display: flex; gap: 1rem; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: .55rem 1.1rem; border-radius: 8px; border: 1px solid var(--accent); font-weight: 550; font-size: .95rem; }
+  header.hero { padding: 5rem 0 3rem; }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1.05; margin: 0 0 .5rem; letter-spacing: -.02em; }
+  .hero h1 small { font-size: .45em; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .hero .role { font-size: 1.15rem; font-weight: 600; margin: 0 0 .2rem; }
+  .hero .where { color: var(--muted); margin: 0 0 1.5rem; }
+  .hero p.lede { font-size: 1.15rem; max-width: 44rem; margin: 0 0 2rem; }
+  .links { display: flex; gap: .8rem; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: .5rem 1.05rem; border-radius: 8px; border: 1px solid var(--accent); font-weight: 550; font-size: .95rem; }
   .btn.primary { background: var(--accent); color: var(--bg); }
   .btn:hover { text-decoration: none; opacity: .88; }
 
+  .domains { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+  .domain {
+    display: block; color: var(--ink);
+    background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c);
+    border-radius: 12px; padding: 1.1rem 1.2rem;
+  }
+  .domain:hover { text-decoration: none; border-color: var(--c); }
+  .domain h3 { margin: 0 0 .3rem; font-size: 1.05rem; color: var(--c); }
+  .domain p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.5; }
+  .robot { --c: var(--robot); }
+  .power { --c: var(--power); }
+  .mech  { --c: var(--mech); }
+
   section { padding: 3rem 0; border-top: 1px solid var(--line); }
-  section h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin: 0 0 1.6rem; font-weight: 650; }
+  section > .wrap > h2 { font-size: 1.6rem; margin: 0 0 .3rem; letter-spacing: -.01em; }
+  section.domain-sec > .wrap > h2 { color: var(--c); }
+  section .intro { color: var(--muted); margin: 0 0 1.8rem; max-width: 46rem; }
+  h4.sub { font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin: 2.2rem 0 .6rem; font-weight: 650; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem 1.3rem; }
-  .card h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
-  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
-
-  .item { display: grid; grid-template-columns: 9rem 1fr; gap: 1.2rem; padding: .9rem 0; }
+  .item { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.2rem; padding: 1rem 0; }
   .item + .item { border-top: 1px dashed var(--line); }
-  .item .when { color: var(--muted); font-size: .9rem; padding-top: .15rem; font-variant-numeric: tabular-nums; }
-  .item h3 { margin: 0; font-size: 1.05rem; }
-  .item .org { color: var(--muted); font-size: .95rem; }
-  .item p { margin: .35rem 0 0; font-size: .96rem; }
-  @media (max-width: 600px) {
+  .item .when { color: var(--muted); font-size: .88rem; padding-top: .15rem; font-variant-numeric: tabular-nums; }
+  .item h3 { margin: 0; font-size: 1.04rem; line-height: 1.4; }
+  .item .org { color: var(--muted); font-size: .93rem; }
+  .item p { margin: .35rem 0 0; font-size: .95rem; }
+  .item ul { margin: .45rem 0 0; padding-left: 1.1rem; font-size: .95rem; }
+  .item li + li { margin-top: .25rem; }
+  .item .refs { margin-top: .45rem; font-size: .88rem; }
+  .item .refs a + a::before { content: "·"; color: var(--muted); margin: 0 .45rem; }
+  @media (max-width: 640px) {
     .item { grid-template-columns: 1fr; gap: .2rem; }
   }
+
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: .1rem .65rem; font-size: .82rem; color: var(--muted); background: var(--card); }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.4rem 2rem; }
+  .skills h3 { margin: 0 0 .2rem; font-size: 1rem; }
+  .skills p { margin: 0; color: var(--muted); font-size: .93rem; }
 
   footer { padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 </style>
@@ -85,179 +113,422 @@
 <nav>
   <div class="wrap">
     <a class="brand" href="#">Jinming Xu</a>
-    <a href="#focus">Focus</a>
-    <a href="#path">Path</a>
-    <a href="#credentials">Credentials</a>
+    <a href="#robotics">Robotics</a>
+    <a href="#power">Power electronics</a>
+    <a href="#mechanical">Mechanical</a>
+    <a href="#experience">Experience</a>
     <a href="#publications">Publications</a>
-    <a href="#community">Community</a>
+    <a href="#education">Education</a>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <h1>Jinming Xu</h1>
-    <p class="creds">PhD, Mechanical Engineering · Licensed Professional Engineer · Detroit Metropolitan Area</p>
-    <p class="lede">A multidisciplinary systems and platform architect who works where mechanical, electrical and software engineering meet: vehicle power electronics, functional safety, robotics and, before that, offshore structures.</p>
-    <div class="pills">
-      <span class="pill">Systems architecture</span>
-      <span class="pill">Power electronics</span>
-      <span class="pill">Functional safety · ISO 26262</span>
-      <span class="pill">Design for Six Sigma</span>
-      <span class="pill">Robotics · ROS 2</span>
-      <span class="pill">CFD &amp; structural analysis</span>
-    </div>
+    <h1>Jinming Xu <small>PhD, PE</small></h1>
+    <p class="role">Principal Systems &amp; Platform Architect</p>
+    <p class="where">Troy, Michigan</p>
+    <p class="lede">Systems architect with 20 years of engineering experience across physical systems, scientific software, embedded controls and product development. I define system boundaries and requirements, build reusable engineering methods, and validate designs with evidence.</p>
     <div class="links">
       <a class="btn primary" href="https://www.linkedin.com/in/jinmingxu/">LinkedIn</a>
-      <a class="btn" href="https://github.com/PhilerXu">GitHub</a>
+      <a class="btn" href="#publications">Publications</a>
+    </div>
+
+    <div class="domains">
+      <a class="domain robot" href="#robotics">
+        <h3>Robotics &amp; autonomous systems</h3>
+        <p>ROS 2, embedded motion control, edge AI compute, perception and sensor fusion.</p>
+      </a>
+      <a class="domain power" href="#power">
+        <h3>Electrification &amp; power electronics</h3>
+        <p>Inverter and e-drive architecture, Si/SiC power modules, EMC, reliability and functional safety.</p>
+      </a>
+      <a class="domain mech" href="#mechanical">
+        <h3>Multiphysics mechanical systems</h3>
+        <p>Thermal management, fluid networks, structural integrity, dynamics, CFD and FEA.</p>
+      </a>
     </div>
   </div>
 </header>
 
 <main>
-<section id="focus">
+
+<!-- ============ ROBOTICS ============ -->
+<section id="robotics" class="domain-sec robot">
   <div class="wrap">
-    <h2>Focus areas</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Vehicle power systems</h3>
-        <p>Power module health monitoring and electrified vehicle architecture. IEEE APEC paper reviewer.</p>
+    <h2>Robotics &amp; autonomous systems</h2>
+    <p class="intro">Bringing together perception, edge compute and real-time motion control, from PCB layout to ROS 2.</p>
+
+    <div class="item">
+      <div class="when">2023 – 2026</div>
+      <div>
+        <h3>Compact AI-enabled robot on Infineon's IMR platform</h3>
+        <div class="org">Troy Rex Robotics</div>
+        <ul>
+          <li>Redesigned Infineon's two-motor IMR reference motherboard as a four-motor platform with about 50% smaller required board footprint; also built a single-motor development PCBA.</li>
+          <li>Integrated NVIDIA Jetson compute with distributed real-time BLDC field-oriented controllers; verified 1 Mbps CAN via SocketCAN and four-motor operation.</li>
+          <li>Designed multilayer PCBAs in Altium for motor control, sensing, power distribution and CAN/CAN-FD; handled fabrication, SMT assembly and bench bring-up.</li>
+          <li>Modified FOC firmware to capture high-rate encoder data and CAN telemetry; built Python FFT and rotor-synchronous order analysis for speed-ripple diagnostics.</li>
+        </ul>
+        <div class="refs">
+          <a href="https://www.youtube.com/watch?v=YmhTDOwL-zs">Mobile-base demo</a><a href="https://community.infineon.com/t5/Robotics/IMR-DEMO-IMR-JONX-CRBO-V3-Board/td-p/1189089">Infineon forum discussion</a>
+        </div>
       </div>
-      <div class="card">
-        <h3>Functional safety</h3>
-        <p>Certified Automotive Functional Safety Professional (SGS-TÜV Saar), applying safety engineering to platform design.</p>
+    </div>
+
+    <div class="item">
+      <div class="when">Sep – Dec 2026</div>
+      <div>
+        <h3>GrassVIO: vegetation-aware visual-inertial odometry</h3>
+        <div class="org">Team project lead · University of Wisconsin–Madison</div>
+        <ul>
+          <li>Led a four-person team studying low-mounted outdoor VIO under repetitive grass texture, wind-blown vegetation and changing light.</li>
+          <li>Architected a modular Python pipeline for RealSense D455f RGB-D/IMU recordings, feature stability and pose estimation.</li>
+          <li>Team built ROS 2 timestamped replay, Dockerized OpenVINS / ORB-SLAM3 benchmarks and a common trajectory format across 54 indexed recordings.</li>
+        </ul>
+        <div class="refs">
+          <a href="https://donkey0322.github.io/GrassVIO/">Project site</a><a href="https://github.com/donkey0322/GrassVIO">GitHub</a><a href="https://github.com/donkey0322/GrassVIO/blob/main/report/midterm.pdf">Midterm report</a>
+        </div>
       </div>
-      <div class="card">
-        <h3>Robotics</h3>
-        <p>Mobile robot platforms and visual-inertial odometry, plus years of coaching student robotics teams.</p>
+    </div>
+
+    <div class="item">
+      <div class="when">2017 – present</div>
+      <div>
+        <h3>Robotics coach, mentor, judge &amp; referee</h3>
+        <div class="org">Troy Rex Robotics · Troy School District robotics teams</div>
+        <p>Coach student teams in competition robotics, mechanical packaging, programming, controls and integration. Coached a VEX VRC team, refereed tournaments and judged at the 2018 VEX World Championship, mentored an FTC team, and have coached ROS 2 teams since 2023.</p>
       </div>
-      <div class="card">
-        <h3>Offshore &amp; mechanical engineering</h3>
-        <p>Riser systems, stress joints, subsea foundations and turbomachinery seal leakage modeling.</p>
-      </div>
+    </div>
+
+    <div class="tags">
+      <span class="tag">ROS 2</span><span class="tag">Nav2</span><span class="tag">TF2 / URDF</span><span class="tag">Gazebo</span><span class="tag">Jetson Orin Nano</span><span class="tag">BLDC FOC</span><span class="tag">CAN / CAN-FD</span><span class="tag">RealSense</span><span class="tag">OpenVINS</span><span class="tag">ORB-SLAM3</span><span class="tag">Altium</span>
     </div>
   </div>
 </section>
 
-<section id="path">
+<!-- ============ POWER ELECTRONICS ============ -->
+<section id="power" class="domain-sec power">
   <div class="wrap">
-    <h2>Career path</h2>
-    <!-- Add specific roles, employers and dates here; the public LinkedIn page does not show them. -->
+    <h2>Electrification &amp; power electronics</h2>
+    <p class="intro">A decade in automotive traction inverters and power modules, from semiconductor sizing and electrothermal reliability to EMC and ISO 26262 safety.</p>
+
     <div class="item">
-      <div class="when">Present</div>
+      <div class="when">2023 – 2026</div>
       <div>
-        <h3>Automotive systems &amp; platform architecture</h3>
-        <div class="org">Detroit Metropolitan Area, Michigan</div>
-        <p>Vehicle power electronics, power module health monitoring, functional safety and robotics platforms.</p>
+        <h3>Technical Specialist, Power Electronics</h3>
+        <div class="org">Linamar / McLaren Engineering · Livonia, MI</div>
+        <ul>
+          <li>Led traction inverter and e-drive architecture, with first-principles sizing of Si/SiC semiconductors, DC-link and Y-capacitors, busbars and passives.</li>
+          <li>Wrote company-wide reference design guides for semiconductor thermal efficiency and capacitor sizing; led global technical reviews and training.</li>
+          <li>Built MATLAB/Simulink software-in-the-loop models of battery, inverter, motor and dq-frame controls with SVPWM.</li>
+          <li>Modeled PWM-induced common-mode noise and correlated it with impedance and dynamometer EMC measurements; led ISO 26262 reviews.</li>
+        </ul>
       </div>
     </div>
+
     <div class="item">
-      <div class="when">Earlier</div>
+      <div class="when">2020 – 2023</div>
       <div>
-        <h3>Offshore engineering</h3>
-        <div class="org">Houston, Texas · London</div>
-        <p>Deepwater riser and foundation engineering, including pull tube stress joint design and plate mudmat design.</p>
+        <h3>Senior Integration Engineer, Power Electronics</h3>
+        <div class="org">General Motors · Warren, MI</div>
+        <ul>
+          <li>Led architecture, design review and verification for Si IGBT and SiC MOSFET power modules through CV, DV and PV validation.</li>
+          <li>Drove root-cause analysis with DFSS, electrothermal simulation, CFD/FEA, X-ray, C-SAM and SEM.</li>
+          <li>Led multi-year R&amp;D on power-module reliability, lifetime and electrothermal health monitoring, which led to a U.S. patent.</li>
+        </ul>
       </div>
     </div>
+
+    <div class="item">
+      <div class="when">2017 – 2019</div>
+      <div>
+        <h3>Principal Research Engineer, Electric Powertrain</h3>
+        <div class="org">LG Electronics Vehicle Components USA · Troy, MI</div>
+        <p>Led inverter and power-module cooling architectures from concept through validation; optimized thermal, stress and durability performance with STAR-CCM+ and Abaqus.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="when">Patent · 2023</div>
+      <div>
+        <h3>Vehicle systems and related power module health monitoring methods</h3>
+        <div class="org">U.S. Patent 11,609,279 B1 · GM Global Technology Operations LLC</div>
+        <div class="refs">
+          <a href="https://patents.google.com/patent/US11609279B1/en">US11609279B1</a><a href="https://patents.google.com/patent/DE102022126488A1/en">DE102022126488A1</a><a href="https://patents.google.com/patent/CN116773930A/en">CN116773930A</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="tags">
+      <span class="tag">Si / SiC power modules</span><span class="tag">Traction inverters</span><span class="tag">EMC</span><span class="tag">ISO 26262</span><span class="tag">MATLAB / Simulink</span><span class="tag">LTspice</span><span class="tag">CAN / UDS</span><span class="tag">DFSS</span><span class="tag">IEEE APEC reviewer</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MECHANICAL ============ -->
+<section id="mechanical" class="domain-sec mech">
+  <div class="wrap">
+    <h2>Multiphysics mechanical systems</h2>
+    <p class="intro">Thermal/fluid and structural engineering, from gas-turbine seals and offshore risers to vehicle cooling, often backed by simulation software I wrote myself.</p>
+
+    <div class="item">
+      <div class="when">2017; 2019 – 2020</div>
+      <div>
+        <h3>CAE Development Engineer (contract)</h3>
+        <div class="org">Ford Motor Company · Dearborn, MI</div>
+        <p>Developed two-way CFD/FEA co-simulation (STAR-CCM+ and Abaqus) for fuel-sloshing noise, vibration and fluid–structure interaction; improved powertrain and battery cooling, two-phase flow and deaeration workflows.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="when">2011 – 2016</div>
+      <div>
+        <h3>Senior Engineer</h3>
+        <div class="org">Technip USA · Houston, TX</div>
+        <ul>
+          <li>Co-designed and optimized offshore riser stress joints, reaching an 80% cost reduction over standard designs.</li>
+          <li>Evaluated riser and pipeline fatigue under wave, current, wind and coupled dynamic loading, plus flow-induced vibration.</li>
+          <li>Wrote multibody dynamics software and C++/Python CAD routing automation that doubled pull-tube routing design efficiency.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="when">2006 – 2011</div>
+      <div>
+        <h3>Mechanical / Project Engineer</h3>
+        <div class="org">OPE Inc / Foster Wheeler; Deepsea Engineering · Houston, TX and London, UK</div>
+        <p>Piping, structural, thermal-expansion and nonlinear FEA for offshore systems; fluid–structure interaction in OpenFOAM and Fluent; Python/VBA automation of Abaqus that doubled analysis throughput.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="when">2010</div>
+      <div>
+        <h3>Mudmatician: automated subsea mudmat design</h3>
+        <div class="org">Software developer · Foster Wheeler Upstream</div>
+        <p>Object-oriented C++ design package with embedded Python and Abaqus integration. Generates 10,000–100,000-element models, automates API Bulletin 2V buckling checks, and cut design time from weeks or months to days.</p>
+        <div class="refs">
+          <a href="https://www.oedigital.com/news/445124-how-to-improve-plate-mudmat-design-efficiency-and-quality">Offshore Engineer article</a><a href="https://www.offshore-mag.com/subsea/article/16755186/buckling-analysis-optimizes-mudmat-design">Offshore magazine interview</a>
+        </div>
+      </div>
+    </div>
+
     <div class="item">
       <div class="when">2001 – 2005</div>
       <div>
-        <h3>Graduate research, Texas A&amp;M University</h3>
-        <div class="org">College Station, Texas</div>
-        <p>CFD investigation of how operating damage to labyrinth seals affects seal leakage and wheelspace hot-gas ingress. ASME student member; Vice President, Chinese Christian Mandarin Fellowship.</p>
+        <h3>Research Assistant, Turbomachinery Laboratory</h3>
+        <div class="org">Texas A&amp;M University · College Station, TX</div>
+        <ul>
+          <li>CFD of gas-turbine rim-cavity flow, heat transfer, and leakage of damaged labyrinth seals (STAR-CD, Fluent, MPI clusters).</li>
+          <li>Led development of OpenCFD, an open-source C++ unstructured mesh generator with embedded Python and CGNS output.</li>
+          <li>Built the Visual C++ interface for the SRICOS-EFA bridge-scour program, later reused in another Texas A&amp;M research code.</li>
+        </ul>
+        <div class="refs">
+          <a href="https://sourceforge.net/projects/opencfd/">OpenCFD on SourceForge</a><a href="https://cgns.org/cgns-archives/CGNS_docs_current/whatsnew.html">CGNS documentation credit</a>
+        </div>
       </div>
+    </div>
+
+    <div class="item">
+      <div class="when">1998 – 2001</div>
+      <div>
+        <h3>Assistant Researcher, Engineering Mechanics</h3>
+        <div class="org">Tsinghua University · Beijing</div>
+        <p>Co-designed a waste-heat boiler for elemental-phosphorus combustion; modeled heat transfer and two-phase flow, and wrote a C++ thermal analysis program.</p>
+      </div>
+    </div>
+
+    <div class="tags">
+      <span class="tag">CFD</span><span class="tag">FEA</span><span class="tag">Conjugate heat transfer</span><span class="tag">Fluid–structure interaction</span><span class="tag">Fatigue</span><span class="tag">NVH</span><span class="tag">STAR-CCM+</span><span class="tag">Abaqus</span><span class="tag">Fluent</span><span class="tag">OpenFOAM</span><span class="tag">NX / SolidWorks</span>
     </div>
   </div>
 </section>
 
-<section id="credentials">
+<!-- ============ EXPERIENCE TIMELINE ============ -->
+<section id="experience">
   <div class="wrap">
-    <h2>Licenses &amp; certifications</h2>
-    <div class="item">
-      <div class="when">2024 – 2029</div>
-      <div>
-        <h3>Automotive Functional Safety Professional (AFSP)</h3>
-        <div class="org">SGS-TÜV Saar</div>
-      </div>
-    </div>
-    <div class="item">
-      <div class="when">2022</div>
-      <div>
-        <h3>Design for Six Sigma, Black Belt</h3>
-        <div class="org">General Motors</div>
-      </div>
-    </div>
-    <div class="item">
-      <div class="when">2009</div>
-      <div>
-        <h3>Licensed Professional Engineer</h3>
-        <div class="org">Texas Board of Professional Engineers · License 105218</div>
-      </div>
-    </div>
+    <h2>Experience at a glance</h2>
+    <p class="intro">Each role is described in its domain section above.</p>
+    <div class="item"><div class="when">2023 – 2026</div><div><h3>Technical Specialist, Power Electronics</h3><div class="org">Linamar / McLaren Engineering</div></div></div>
+    <div class="item"><div class="when">2020 – 2023</div><div><h3>Senior Integration Engineer, Power Electronics</h3><div class="org">General Motors</div></div></div>
+    <div class="item"><div class="when">2017; 2019 – 2020</div><div><h3>CAE Development Engineer (contract)</h3><div class="org">Ford Motor Company</div></div></div>
+    <div class="item"><div class="when">2017 – 2019</div><div><h3>Principal Research Engineer, Electric Powertrain</h3><div class="org">LG Electronics Vehicle Components USA</div></div></div>
+    <div class="item"><div class="when">2017 – present</div><div><h3>Robotics Systems Architect, Coach &amp; Mentor</h3><div class="org">Troy Rex Robotics (volunteer)</div></div></div>
+    <div class="item"><div class="when">2011 – 2016</div><div><h3>Senior Engineer</h3><div class="org">Technip USA</div></div></div>
+    <div class="item"><div class="when">2006 – 2011</div><div><h3>Mechanical / Project Engineer</h3><div class="org">OPE Inc / Foster Wheeler; Deepsea Engineering</div></div></div>
+    <div class="item"><div class="when">2001 – 2005</div><div><h3>Research Assistant</h3><div class="org">Texas A&amp;M Turbomachinery Laboratory</div></div></div>
+    <div class="item"><div class="when">1998 – 2001</div><div><h3>Assistant Researcher</h3><div class="org">Tsinghua University</div></div></div>
   </div>
 </section>
 
+<!-- ============ PUBLICATIONS ============ -->
 <section id="publications">
   <div class="wrap">
-    <h2>Publications &amp; patents</h2>
-    <div class="item">
-      <div class="when">2023</div>
-      <div>
-        <h3>Vehicle systems and related power module health monitoring methods</h3>
-        <div class="org">US Patent 11,609,279 B1</div>
-      </div>
-    </div>
+    <h2>Publications</h2>
+
+    <h4 class="sub">Journal &amp; conference papers</h4>
     <div class="item">
       <div class="when">2015</div>
       <div>
         <h3>Pull Tube Stress Joint: Design for Repair on Existing Pull Tube Stress Joint and Alternative Design for New Construction</h3>
-        <div class="org">Deep Offshore Technology International</div>
-      </div>
-    </div>
-    <div class="item">
-      <div class="when">2010</div>
-      <div>
-        <h3>How to improve plate mudmat design efficiency and quality</h3>
-        <div class="org">Oil Online · with Paul Schank and Ray Young</div>
+        <div class="org">M. Y. H. Luo et al., including J. Xu · Deep Offshore Technology International, The Woodlands, TX</div>
       </div>
     </div>
     <div class="item">
       <div class="when">2005</div>
       <div>
-        <h3>Predicted Leakage Effect of Rub-Groove Downstream Wall Angle for Abradable Stepped Labyrinth Seals</h3>
-        <div class="org">STLE Tribology Transactions</div>
+        <h3>Effect of Rub-Groove Wall Angle on the Leakage of Abradable Stepped Labyrinth Seals</h3>
+        <div class="org">J. Xu, M. S. Ambrosia, D. L. Rhode · <em>Tribology Transactions</em> 48(4), 443–449</div>
+        <div class="refs"><a href="https://doi.org/10.1080/05698190500252841">DOI</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2005</div>
+      <div>
+        <h3>Effect of Tooth Bending Damage on the Leakage of Straight-Through Labyrinth Seals</h3>
+        <div class="org">J. Xu, M. S. Ambrosia, D. L. Rhode · ASME Fluids Engineering Division Summer Meeting, FEDSM2005-77455</div>
+        <div class="refs"><a href="https://doi.org/10.1115/FEDSM2005-77455">DOI</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2004</div>
+      <div>
+        <h3>Effect of Rub-Groove Shape on the Leakage of Abradable Stepped Labyrinth Seals</h3>
+        <div class="org">J. Xu, M. S. Ambrosia, D. L. Rhode · 40th AIAA/ASME/SAE/ASEE Joint Propulsion Conference, AIAA 2004-3718</div>
+        <div class="refs"><a href="https://doi.org/10.2514/6.2004-3718">DOI</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2004</div>
+      <div>
+        <h3>The SRICOS-EFA Computer Program for Bridge Scour</h3>
+        <div class="org">J.-L. Briaud, H. C. Chen, K. Kwak, J. Wang, J. Xu · Keynote paper, 2nd International Conference on Scour and Erosion, Singapore</div>
+        <div class="refs"><a href="https://izw.baw.de/publikationen/tc213/0/key%206.pdf">PDF</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2001</div>
+      <div>
+        <h3>热法磷酸燃烧塔内传热特性的工程计算方法</h3>
+        <div class="org">Engineering calculation method for heat-transfer characteristics in a thermal-process phosphoric acid combustion tower · 徐进明, 宋耀祖, 张冠忠, 梅毅 · 工程热物理学报 (<em>Journal of Engineering Thermophysics</em>)</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2001</div>
+      <div>
+        <h3>热法磷酸塔内流动与燃烧过程的数值模拟</h3>
+        <div class="org">Numerical simulation of flow and combustion in a thermal-process phosphoric acid tower · 郭印诚, 徐进明, 宋耀祖, 梅毅 · 高校化学工程学报 (<em>Journal of Chemical Engineering of Chinese Universities</em>) 15(4)</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2001</div>
+      <div>
+        <h3>热法磷酸塔内传热与燃烧的数值模拟</h3>
+        <div class="org">Numerical simulation of heat transfer and combustion in a thermal-process phosphoric acid tower · 郭印诚, 徐进明, 宋耀祖, 梅毅 · 工程热物理学报 (<em>Journal of Engineering Thermophysics</em>)</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2001</div>
+      <div>
+        <h3>Recycle and Utilization of Waste Heat from Burning Elemental Phosphorus in Preparing Phosphoric Acid</h3>
+        <div class="org">Y. Z. Song, G. Z. Zhang, J. Xu et al. · International Conference on Energy Conversion and Application, Wuhan</div>
+      </div>
+    </div>
+
+    <h4 class="sub">Dissertation</h4>
+    <div class="item">
+      <div class="when">2006</div>
+      <div>
+        <h3>Effects of Operating Damage of Labyrinth Seal on Seal Leakage and Wheelspace Hot Gas Ingress</h3>
+        <div class="org">PhD dissertation, Department of Mechanical Engineering, Texas A&amp;M University</div>
+        <div class="refs"><a href="https://oaktrust.library.tamu.edu/server/api/core/bitstreams/6a505abc-5f93-4131-a6ab-c528448abb49/content">PDF</a></div>
+      </div>
+    </div>
+
+    <h4 class="sub">Trade articles &amp; press</h4>
+    <div class="item">
+      <div class="when">2011</div>
+      <div>
+        <h3>Buckling Analysis Optimizes Mudmat Design</h3>
+        <div class="org"><em>Offshore</em> magazine · interview about Mudmatician</div>
+        <div class="refs"><a href="https://www.offshore-mag.com/subsea/article/16755186/buckling-analysis-optimizes-mudmat-design">Article</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2010 – 2011</div>
+      <div>
+        <h3>Mudmatician: Leading-Edge Mudmat Design</h3>
+        <div class="org"><em>FW News</em>, Foster Wheeler, Winter 2010–Spring 2011, p. 9</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2010</div>
+      <div>
+        <h3>How to Improve Plate Mudmat Design Efficiency and Quality</h3>
+        <div class="org">J. Xu, P. Schank, R. Young · <em>Offshore Engineer</em></div>
+        <div class="refs"><a href="https://www.oedigital.com/news/445124-how-to-improve-plate-mudmat-design-efficiency-and-quality">Article</a></div>
+      </div>
+    </div>
+
+    <h4 class="sub">Technical reports</h4>
+    <div class="item">
+      <div class="when">2026</div>
+      <div>
+        <h3>From Reference Design to Robot: Extending Infineon's IMR Platform for Compact, AI-Enabled Robotics</h3>
+        <div class="org">J. Xu and Troy Rex Robotics Team · Engineering design report</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2026</div>
+      <div>
+        <h3>GrassVIO: A Vegetation-Aware Visual Front End for Robust Visual-Inertial Odometry</h3>
+        <div class="org">J. Xu, D. Lee, J. Wu, H. Rathore · Team project report, UW–Madison</div>
+        <div class="refs"><a href="https://github.com/donkey0322/GrassVIO/blob/main/report/midterm.pdf">PDF</a></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="community">
+<!-- ============ EDUCATION & CREDENTIALS ============ -->
+<section id="education">
   <div class="wrap">
-    <h2>Community</h2>
-    <div class="item">
-      <div class="when">2017 – now</div>
-      <div>
-        <h3>Robotics coach, mentor, judge &amp; referee</h3>
-        <div class="org">Troy School District</div>
-        <p>Coached a VEX Robotics Competition team (2018–19), refereed tournaments and judged at the 2018 World Championship, mentored an FTC team (2019–20), and coached a middle school ROS/ROS 2 team (2023–24).</p>
-      </div>
-    </div>
-    <div class="item">
-      <div class="when">2023 – now</div>
-      <div>
-        <h3>Paper reviewer, Applied Power Electronics Conference</h3>
-        <div class="org">IEEE</div>
-      </div>
-    </div>
-    <div class="item">
-      <div class="when">2018 – 2022</div>
-      <div>
-        <h3>Kids program leader</h3>
-        <div class="org">Woodside Bible Church</div>
-        <p>Weekly adult leader for the children's ministry.</p>
-      </div>
+    <h2>Education &amp; credentials</h2>
+
+    <h4 class="sub">Education</h4>
+    <div class="item"><div class="when">2022 – present</div><div><h3>MS, Electrical Engineering (Power)</h3><div class="org">University of Wisconsin–Madison · in progress</div></div></div>
+    <div class="item"><div class="when">2001 – 2005</div><div><h3>PhD, Mechanical Engineering (Thermofluid)</h3><div class="org">Texas A&amp;M University</div></div></div>
+    <div class="item"><div class="when">1998 – 2001</div><div><h3>MS, Engineering Mechanics (Thermoscience)</h3><div class="org">Tsinghua University</div></div></div>
+    <div class="item"><div class="when">1994 – 1998</div><div><h3>BS, Energy Engineering</h3><div class="org">Jiangsu Institute of Petrochemical Technology</div></div></div>
+
+    <h4 class="sub">Licenses &amp; certifications</h4>
+    <div class="item"><div class="when">2009 – present</div><div><h3>Licensed Professional Engineer</h3><div class="org">Texas Board of Professional Engineers and Land Surveyors · License 105218</div></div></div>
+    <div class="item"><div class="when">2024</div><div><h3>Automotive Functional Safety Professional (AFSP)</h3><div class="org">SGS-TÜV Saar · ISO 26262</div></div></div>
+    <div class="item"><div class="when">2022 – 2024</div><div><h3>Power Conversion and Controls</h3><div class="org">University of Wisconsin–Madison</div></div></div>
+    <div class="item"><div class="when"></div><div><h3>Design for Six Sigma, Black Belt</h3><div class="org">General Motors</div></div></div>
+
+    <h4 class="sub">Service</h4>
+    <div class="item"><div class="when">2023 – present</div><div><h3>Technical paper reviewer</h3><div class="org">IEEE Applied Power Electronics Conference (APEC)</div></div></div>
+
+    <h4 class="sub">Languages</h4>
+    <p style="margin:0">English (proficient) · Chinese (native) · French (intermediate)</p>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <div class="wrap">
+    <h2>Technical toolkit</h2>
+    <div class="skills">
+      <div><h3>Architecture &amp; leadership</h3><p>System partitioning, requirements, platform reuse, roadmaps, design standards, technical reviews, supplier and OEM collaboration, verification planning.</p></div>
+      <div><h3>Robotics, compute &amp; controls</h3><p>ROS 2, Nav2, TF2, URDF, Gazebo, NVIDIA Jetson, Linux, RealSense, VIO, OpenVINS, ORB-SLAM3, BLDC FOC, CAN/CAN-FD, SocketCAN.</p></div>
+      <div><h3>Software</h3><p>C++, Python, Java, Fortran, Git, Docker, GitHub Actions, CGNS, MPI and Linux HPC.</p></div>
+      <div><h3>Mechanical &amp; simulation</h3><p>CFD, FEA, conjugate heat transfer, FSI, dynamics, NVH, fatigue, piping; STAR-CCM+, STAR-CD, Fluent, OpenFOAM, Abaqus, Ansys, NX, SolidWorks, AutoCAD.</p></div>
+      <div><h3>Electrical design &amp; validation</h3><p>Altium, KiCad, ModusToolbox, MATLAB/Simulink, SIL, LTspice, ISO 26262, DFMEA, UDS/DIDs, VNA, X-ray, CT, C-SAM, SEM.</p></div>
     </div>
   </div>
 </section>
+
 </main>
 
 <footer>
