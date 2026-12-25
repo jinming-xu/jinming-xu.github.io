@@ -76,24 +76,25 @@
     </div>
 
 
-    <div class="item">
-      <div class="when">2023 – 2026</div>
-      <div>
-        <h3>From reference design to competitive robot: four motors, half the footprint</h3>
-        <div class="org">Built while mentoring the Troy Rex high school robotics team · Infineon IMR platform</div>
-        <p>Can a motor-control reference platform become a compact, AI-enabled system that fits the tight packaging of competition robotics? The result is a four-wheel Mecanum mobile base with modular motor controllers, NVIDIA Jetson compute and an Intel RealSense D455f RGB-D camera.</p>
-        <ul>
-          <li><strong>Compact four-motor architecture:</strong> redesigned Infineon's two-motor motherboard to carry four motor controllers. One board replaces two, doubling motor-control density and cutting the required footprint by about 50%.</li>
-          <li><strong>AI-enabled computing:</strong> replaced the original main compute board with an NVIDIA Jetson for embedded AI, perception and future autonomous navigation; verified 1 Mbps CAN via SocketCAN and four-motor operation.</li>
-          <li><strong>Competition-friendly mounting:</strong> added six mounting holes that match the 8 mm grid of FIRST U-channels, so the board bolts directly into modular competition structures.</li>
-          <li><strong>Single-motor development platform:</strong> a dedicated mini-motherboard, taken from a hand-wired prototype to a custom PCBA, for firmware testing and motor characterization.</li>
-          <li><strong>Firmware and diagnostics:</strong> modified the FOC firmware to capture high-rate encoder data and CAN telemetry, then built Python FFT and rotor-synchronous order analysis of speed ripple.</li>
-          <li>Further work includes customized motor-drive boards and battery management system (BMS) motherboards.</li>
-        </ul>
-        <p class="org" style="margin-top:.6rem">Thanks to the Infineon IMR team for technical support, the Troy Rex Robotics team for mechanical CAD, and Hughes Electronics for sponsoring SMT assembly.</p>
-        <div class="refs">
-          <a href="https://www.youtube.com/watch?v=YmhTDOwL-zs">Mobile-base demo</a><a href="https://community.infineon.com/t5/Robotics/IMR-DEMO-IMR-JONX-CRBO-V3-Board/td-p/1189089">Infineon forum discussion</a>
-        </div>
+    <div class="feature" id="imr-robot">
+      <p class="kicker">Featured project · 2023 – 2026</p>
+      <h3 class="feature-title">From reference design to competition robot: four motors, half the footprint</h3>
+      <p>Can a motor-control reference platform become a compact, AI-enabled robot that fits the tight packaging of competition robotics? While mentoring the Troy Rex high school robotics team, I built my answer on Infineon's IMR platform: a four-wheel Mecanum mobile base with modular motor controllers, NVIDIA Jetson compute and an Intel RealSense D455f RGB-D camera.</p>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/YmhTDOwL-zs" title="Mecanum mobile base running demonstration" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <ul>
+        <li><strong>Compact four-motor architecture:</strong> redesigned Infineon's two-motor motherboard to carry four motor controllers. One board replaces two, doubling motor-control density and cutting the required footprint by about 50%.</li>
+        <li><strong>AI-enabled computing:</strong> replaced the original main compute board with an NVIDIA Jetson for embedded AI, perception and future autonomous navigation; verified 1 Mbps CAN via SocketCAN and four-motor operation.</li>
+        <li><strong>Competition-friendly mounting:</strong> added six mounting holes that match the 8 mm grid of FIRST U-channels, so the board bolts directly into modular competition structures.</li>
+        <li><strong>Single-motor development platform:</strong> a dedicated mini-motherboard, taken from a hand-wired prototype to a custom PCBA, for firmware testing and motor characterization.</li>
+        <li><strong>Firmware and diagnostics:</strong> modified the FOC firmware to capture high-rate encoder data and CAN telemetry, then built Python FFT and rotor-synchronous order analysis of speed ripple.</li>
+        <li>Further work includes customized motor-drive boards and battery management system (BMS) motherboards.</li>
+      </ul>
+      <p class="thanks">Thanks to the Infineon IMR team for technical support, the Troy Rex Robotics team for mechanical CAD, and Hughes Electronics for sponsoring SMT assembly.</p>
+      <div class="links">
+        <a class="btn primary" href="https://www.youtube.com/watch?v=YmhTDOwL-zs">Watch on YouTube</a>
+        <a class="btn" href="https://community.infineon.com/t5/Robotics/IMR-DEMO-IMR-JONX-CRBO-V3-Board/td-p/1189089">Infineon forum discussion</a>
       </div>
     </div>
 
