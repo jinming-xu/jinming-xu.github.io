@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Offerings — Jinming Xu, PhD, PE</title>
-<meta name="description" content="Consulting, PCB, books and flashcards from Jinming Xu.">
+<meta name="description" content="Consulting, PCB and books from Jinming Xu.">
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
 </head>
@@ -74,7 +74,6 @@
           <li><a href="offerings.html#consulting">Consulting</a></li>
           <li><a href="offerings.html#pcb">PCB</a></li>
           <li><a href="offerings.html#offer-books">Books</a></li>
-          <li><a href="offerings.html#flashcards">Flashcards</a></li>
         </ul>
       </li>
     </ul>
@@ -95,27 +94,104 @@
 <section id="consulting">
   <div class="wrap">
     <h2>Consulting</h2>
-    <p class="soon">Coming soon.</p>
+    <p class="intro">Some problems stay unsolved because each specialist sees only part of them. I help find the cause when knowledge of a single domain isn't enough.</p>
+    <div class="feature">
+      <p class="kicker">A story</p>
+      <h3 class="feature-title">The fuel tank noise hiding between two disciplines</h3>
+      <p>An unexpected noise was traced to a vehicle's fuel tank. The structures team had analyzed the tank's supports, the fluids team had analyzed the tank, and both analyses looked sound. I asked: “Has anyone analyzed the sloshing fuel and the supporting structure as a coupled system?”</p>
+      <p>I spent the next few months working on that question. The coupled analysis showed that the sloshing fuel could set the lightweight supports oscillating. Each part made sense on its own; the noise came from how they interacted. Once we looked at the whole system, the mystery was solved.</p>
+    </div>
+
+    <h4 class="sub">Where I can help</h4>
+    <div class="skills">
+      <div><h3>Robotics: between hardware and software</h3><p>When a robot misbehaves and it isn't clear whether the cause is mechanical, electrical, firmware or software: motor control, CAN communication, sensors, embedded computing and ROS 2 integration.</p></div>
+      <div><h3>Fluid and structure</h3><p>Sloshing, flow-induced vibration, noise and fatigue, where the flow and the structure affect each other.</p></div>
+      <div><h3>Electrical and thermal</h3><p>Electrothermal and thermoelectric problems, such as power module losses, cooling, reliability and lifetime.</p></div>
+      <div><h3>Something else?</h3><p>If your problem crosses disciplines in another way, ask anyway.</p></div>
+    </div>
+
+    <h4 class="sub">Get in touch</h4>
+    <p>Tell me what you see, what you have already tried and what still doesn't add up.</p>
+    <div class="links">
+      <a class="btn primary" href="https://www.linkedin.com/in/jinmingxu/">Message me on LinkedIn</a>
+    </div>
   </div>
 </section>
 
 <section id="pcb">
   <div class="wrap">
     <h2>PCB</h2>
-    <p class="soon">Coming soon.</p>
+    <p class="intro">Compact motor-control boards for robotics teams and developers, based on Infineon's Mobile Robot (IMR) platform and already at work in our own robots.</p>
+
+    <div class="feature" id="pcb-four-motor">
+      <p class="kicker">Four-motor motherboard</p>
+      <h3 class="feature-title">Four motors. One board. Half the space.</h3>
+      <p>A mecanum robot needs four motor drives, but the original IMR motherboard holds only two. That means two boards, twice the space and more wiring. This redesign runs all four from a single board of the same size, leaving you room for batteries, computing and mechanisms.</p>
+      <figure>
+        <img src="images/pcb-four-motor-robot.jpg" width="1400" height="1051" loading="lazy" alt="Red four-motor motherboard installed in a robot chassis between four mecanum wheels">
+        <figcaption>The four-motor board in our mecanum robot, before the plug-in motor drives are added.</figcaption>
+      </figure>
+
+      <h4 class="sub">What I improved</h4>
+      <figure>
+        <a href="images/pcb-four-motor-changes.png"><img class="plan" src="images/pcb-four-motor-changes.png" width="1955" height="1481" loading="lazy" alt="Top view of the redesigned board with five numbered changes: two added inverter slots, connectors for motors 3 and 4, six mounting holes, a 5 volt connector and relocated CAN connectors"></a>
+        <figcaption>Changes from Infineon's DEMO_IMR_MOBO_V2. Orange is new, blue is relocated. Select the drawing to enlarge it.</figcaption>
+      </figure>
+      <ol>
+        <li><strong>Two more motor drives.</strong> Two general-purpose slots became inverter slots, doubling the board from two motors to four.</li>
+        <li><strong>Connectors for motors 3 and 4.</strong> Each new motor has its own power and sensor connectors, in the same format as motors 1 and 2.</li>
+        <li><strong>Bolts straight to your chassis.</strong> Six mounting holes, spaced in multiples of 8 mm, fit goBILDA-style U-channel without custom brackets. The four corner holes stay where they were.</li>
+        <li><strong>One shared 5 V supply.</strong> Six separate 5 V lines are now a single rail with its own connector, so you can feed 5 V in or take it out.</li>
+        <li><strong>Cleaner wiring.</strong> CAN and CAN FD connectors moved to the side, which frees the long edges for motor cables.</li>
+      </ol>
+
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead><tr><th></th><th>Original IMR V2</th><th>My four-motor board</th></tr></thead>
+          <tbody>
+            <tr><th>Motors per board</th><td>2</td><td>4</td></tr>
+            <tr><th>Boards for a mecanum robot</th><td>2</td><td>1</td></tr>
+            <tr><th>Board area for four motors</th><td>384 cm²</td><td>192 cm²</td></tr>
+            <tr><th>Board size</th><td>160 × 120 mm</td><td>160 × 120 mm</td></tr>
+            <tr><th>Mounting holes</th><td>6</td><td>10, six on an 8 mm grid</td></tr>
+            <tr><th>General-purpose slots</th><td>3</td><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Interested?</strong> Contact me for availability.</p>
+      <div class="links">
+        <a class="btn primary" href="https://www.linkedin.com/in/jinmingxu/">Contact me on LinkedIn</a>
+        <a class="btn" href="https://www.youtube.com/watch?v=YmhTDOwL-zs">Watch the robot run</a>
+        <a class="btn" href="projects.html#imr-robot">Read the project story</a>
+      </div>
+    </div>
+
+    <h4 class="sub">Companion boards</h4>
+    <div class="cards">
+      <div class="item-card feature">
+        <img src="images/pcb-single-motor-carrier.jpg" width="1000" height="564" loading="lazy" alt="Green single-motor carrier board with one inverter socket and five terminal blocks">
+        <h3>Single-motor development board</h3>
+        <p>Test one motor drive on the bench before it goes in the robot. It takes one IMR inverter, with separate 48 V and 5 V inputs, CAN, and motor and sensor connectors. Ideal for firmware work, sensor calibration and finding faults.</p>
+      </div>
+      <div class="item-card feature">
+        <img src="images/pcb-angle-sensor.jpg" width="1000" height="537" loading="lazy" alt="Green angle sensor board screwed to the back of a motor at both ends">
+        <h3>Easy-mount motor angle sensor</h3>
+        <p>The original sensor board, extended at both ends with wide-set screw holes. The screws are easy to reach, and the sensor stays in place near the shaft magnet.</p>
+      </div>
+    </div>
+
+    <h4 class="sub">Get boards for your robot</h4>
+    <p>Tell me about your robot, how many motors it has and when you need it. You'll be dealing directly with the engineer who designed the boards. I can also help with wiring, bring-up and changes to suit your design.</p>
+    <div class="links">
+      <a class="btn primary" href="https://www.linkedin.com/in/jinmingxu/">Ask about boards on LinkedIn</a>
+    </div>
+    <p class="fine">Plug-in motor drives and power module are separate. The number of motors you can run at full load depends on your power module, cooling and wiring, so let's check that first. The boards work with 48 V: check that your competition's rules allow this voltage and custom electronics. These are independent modifications of an Infineon reference design, not Infineon products, and are not endorsed by Infineon or any competition organizer.</p>
   </div>
 </section>
 
 <section id="offer-books">
   <div class="wrap">
     <h2>Books</h2>
-    <p class="soon">Coming soon.</p>
-  </div>
-</section>
-
-<section id="flashcards">
-  <div class="wrap">
-    <h2>Flashcards</h2>
     <p class="soon">Coming soon.</p>
   </div>
 </section>

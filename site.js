@@ -8,7 +8,7 @@
     'publications.html': ['books', 'papers', 'patents', 'publications'],
     'press.html': ['interview', 'press', 'recognition'],
     'service.html': ['peer-review', 'service', 'volunteering'],
-    'offerings.html': ['consulting', 'flashcards', 'offer-books', 'offerings', 'pcb'],
+    'offerings.html': ['consulting', 'offer-books', 'offerings', 'pcb'],
   };
   if (document.querySelector('.hero .domains') && location.hash) {
     const id = location.hash.slice(1);

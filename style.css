@@ -168,3 +168,21 @@ footer { padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); color: var(-
   .feature ul { margin: 0 0 .9rem; padding-left: 1.2rem; }
   .feature li + li { margin-top: .3rem; }
   .feature .thanks { color: var(--muted); font-size: .9rem; }
+
+/* PCB offerings */
+figure { margin: 1.2rem 0; }
+figure img, .item-card img { display: block; width: 100%; height: auto; border-radius: 10px; }
+figure .plan { background: #fff; padding: .5rem; border: 1px solid var(--line); }
+figcaption { color: var(--muted); font-size: .88rem; margin-top: .5rem; }
+.feature ol { margin: 0 0 1.2rem; padding-left: 1.3rem; }
+.feature ol li + li { margin-top: .45rem; }
+.table-wrap { overflow-x: auto; margin-bottom: 1.2rem; }
+.cmp { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.cmp th, .cmp td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--line); }
+.cmp tbody th { font-weight: 500; color: var(--muted); }
+.cmp td:last-child { font-weight: 650; color: var(--robot); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.2rem; }
+.item-card { margin: 0; padding: 1rem 1rem .4rem; border-left-width: 1px; border-left-color: var(--line); }
+.item-card h3 { margin: .9rem 0 .4rem; font-size: 1.1rem; }
+.item-card p { font-size: .95rem; }
+.fine { color: var(--muted); font-size: .85rem; margin-top: 1.4rem; }
