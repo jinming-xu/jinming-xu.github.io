@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Jinming Xu, PhD, PE</title>
+<meta name="description" content="Robotics, controls and software projects by Jinming Xu, including GrassVIO, a Mecanum mobile robot, DFIM simulation, Mudmatician, Mailing Guru and OpenCFD.">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html">Jinming Xu</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li>
+        <a href="experience.html">Experience</a>
+        <button type="button" aria-label="Experience submenu" aria-expanded="false" aria-controls="sub-experience"></button>
+        <ul class="submenu" id="sub-experience">
+          <li><a href="experience.html#robotics">Robotics &amp; Autonomous Systems</a></li>
+          <li><a href="experience.html#mechanical">Multiphysics &amp; Mechanical Systems</a></li>
+          <li><a href="experience.html#power">Power Electronics &amp; Electrification</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <button type="button" aria-label="Projects submenu" aria-expanded="false" aria-controls="sub-projects"></button>
+        <ul class="submenu" id="sub-projects">
+          <li><a href="projects.html#projects-robotics">Robotics</a></li>
+          <li><a href="projects.html#projects-controls">Controls</a></li>
+          <li><a href="projects.html#projects-software">Engineering &amp; Software</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="credentials.html">Credentials</a>
+        <button type="button" aria-label="Credentials submenu" aria-expanded="false" aria-controls="sub-credentials"></button>
+        <ul class="submenu" id="sub-credentials">
+          <li><a href="credentials.html#education">Education</a></li>
+          <li><a href="credentials.html#licenses">Licenses</a></li>
+          <li><a href="credentials.html#certificates">Certificates</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="publications.html">Publications</a>
+        <button type="button" aria-label="Publications submenu" aria-expanded="false" aria-controls="sub-publications"></button>
+        <ul class="submenu" id="sub-publications">
+          <li><a href="publications.html#papers">Papers</a></li>
+          <li><a href="publications.html#patents">Patents</a></li>
+          <li><a href="publications.html#books">Books</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="press.html">Press</a>
+        <button type="button" aria-label="Press submenu" aria-expanded="false" aria-controls="sub-press"></button>
+        <ul class="submenu" id="sub-press">
+          <li><a href="press.html#interview">Interview</a></li>
+          <li><a href="press.html#recognition">Recognition</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="service.html">Service</a>
+        <button type="button" aria-label="Service submenu" aria-expanded="false" aria-controls="sub-service"></button>
+        <ul class="submenu" id="sub-service">
+          <li><a href="service.html#volunteering">Volunteering</a></li>
+          <li><a href="service.html#peer-review">Peer Review</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="offerings.html">Offerings</a>
+        <button type="button" aria-label="Offerings submenu" aria-expanded="false" aria-controls="sub-offerings"></button>
+        <ul class="submenu" id="sub-offerings">
+          <li><a href="offerings.html#consulting">Consulting</a></li>
+          <li><a href="offerings.html#pcb">PCB</a></li>
+          <li><a href="offerings.html#offer-books">Books</a></li>
+          <li><a href="offerings.html#flashcards">Flashcards</a></li>
+        </ul>
+      </li>
+    </ul>
+    <button class="search-btn" type="button" aria-label="Search" title="Search">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.9-3.9"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main>
+
+<header class="page-head">
+  <div class="wrap">
+    <h1>Projects</h1>
+  </div>
+</header>
+
+<section id="projects-robotics">
+  <div class="wrap">
+    <h2>Robotics</h2>
+    <div class="feature" id="imr-robot">
+      <p class="kicker">Featured project · 2023 – 2026</p>
+      <h3 class="feature-title">From reference design to competition robot: four motors, half the footprint</h3>
+      <p>Can a motor-control reference platform become a compact, AI-enabled robot that fits the tight packaging of competition robotics? While mentoring the Troy Rex high school robotics team, I built my answer on Infineon's IMR platform: a four-wheel Mecanum mobile base with modular motor controllers, NVIDIA Jetson compute and an Intel RealSense D455f RGB-D camera.</p>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/YmhTDOwL-zs" title="Mecanum mobile base running demonstration" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <ul>
+        <li><strong>Compact four-motor architecture:</strong> redesigned Infineon's two-motor motherboard to carry four motor controllers. One board replaces two, doubling motor-control density and cutting the required footprint by about 50%.</li>
+        <li><strong>AI-enabled computing:</strong> replaced the original main compute board with an NVIDIA Jetson for embedded AI, perception and future autonomous navigation; verified 1 Mbps CAN via SocketCAN and four-motor operation.</li>
+        <li><strong>Competition-friendly mounting:</strong> added six mounting holes that match the 8 mm grid of FIRST U-channels, so the board bolts directly into modular competition structures.</li>
+        <li><strong>Single-motor development platform:</strong> a dedicated mini-motherboard, taken from a hand-wired prototype to a custom PCBA, for firmware testing and motor characterization.</li>
+        <li><strong>Firmware and diagnostics:</strong> modified the FOC firmware to capture high-rate encoder data and CAN telemetry, then built Python FFT and rotor-synchronous order analysis of speed ripple.</li>
+        <li>Further work includes customized motor-drive boards and battery management system (BMS) motherboards.</li>
+      </ul>
+      <p class="thanks">Thanks to the Infineon IMR team for technical support, the Troy Rex Robotics team for mechanical CAD, and Hughes Electronics for sponsoring SMT assembly.</p>
+      <div class="links">
+        <a class="btn primary" href="https://www.youtube.com/watch?v=YmhTDOwL-zs">Watch on YouTube</a>
+        <a class="btn" href="https://community.infineon.com/t5/Robotics/IMR-DEMO-IMR-JONX-CRBO-V3-Board/td-p/1189089">Infineon forum discussion</a>
+      </div>
+    </div>
+
+    <div class="feature" id="grassvio">
+      <p class="kicker">Featured project · Fall 2026</p>
+      <h3 class="feature-title">GrassVIO: can a camera alone guide an autonomous lawn mower?</h3>
+      <p>Autonomous lawn mowers are expensive, mostly because they rely on costly sensor suites. Our team at UW–Madison wanted to find out whether a low-cost camera and IMU could handle navigation by themselves on one of the hardest surfaces for vision: grass. Lawns are full of repetitive texture, blades that move in the wind, and light that keeps changing.</p>
+      <p>I led the four-person team. We recorded 54 outdoor sessions with a low-mounted RealSense D455f, built a modular Python pipeline to measure which visual features stay reliable on grass, and benchmarked established VIO systems (OpenVINS, ORB-SLAM3) through ROS 2 replay in Docker.</p>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/1yMPMNlYTVw" title="GrassVIO project presentation" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="https://donkey0322.github.io/GrassVIO/">Project website</a>
+        <a class="btn" href="https://youtu.be/1yMPMNlYTVw">Watch on YouTube</a>
+        <a class="btn" href="https://github.com/donkey0322/GrassVIO">GitHub</a>
+        <a class="btn" href="https://github.com/donkey0322/GrassVIO/blob/main/report/midterm.pdf">Report (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects-controls">
+  <div class="wrap">
+    <h2>Controls</h2>
+    <div class="item">
+      <div class="when">2024</div>
+      <div>
+        <h3>Dynamic simulation of a doubly-fed induction machine for wind energy</h3>
+        <div class="org">ECE 711 project, team of two · <a href="https://www.wisc.edu/">University of Wisconsin–Madison</a></div>
+        <p>Built a MATLAB/Simulink model of a doubly-fed induction machine (DFIM), a generator used in wind turbines, from its dynamic electrical and mechanical equations.</p>
+        <ul>
+          <li>Validated steady-state operation below and above synchronous speed, and dynamic behavior at fixed rotor speed, against closed-form solutions.</li>
+          <li>Simulated rotor-side transients: sudden torque changes and unbalanced external resistors.</li>
+          <li>Simulated stator-side and grid events: voltage sags and swells, line shorts, and opening and closing of stator phases.</li>
+        </ul>
+        <div class="tags"><span class="tag">DFIM</span><span class="tag">Electric machine dynamics</span><span class="tag">Grid transients</span><span class="tag">MATLAB / Simulink</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects-software">
+  <div class="wrap">
+    <h2>Engineering &amp; Software</h2>
+    <p class="intro">Engineering problems solved by writing the tools: the physics, design codes and numerical methods come first, and the software puts them to work.</p>
+
+    <h4 class="sub">Engineering design &amp; simulation tools</h4>
+    <div class="item">
+      <div class="when">2010</div>
+      <div>
+        <h3>Mudmatician: automated subsea mudmat design</h3>
+        <div class="org">Principal developer · Foster Wheeler Upstream</div>
+        <p><strong>Engineering:</strong> mudmats are the foundations that support subsea equipment on the seabed, and their stiffened plates must resist buckling. Mudmatician automates finite element buckling analysis and API Bulletin 2V checks.</p>
+        <p><strong>More than speed:</strong> cutting analysis from weeks to days also made designs better. Engineers could compare and refine more alternatives, find weak panels early, avoid excess conservatism and reduce human error.</p>
+        <p><strong>When it mattered most:</strong> in an offshore emergency, Mudmatician enabled the structural team to design a mudmat for the relief effort over a single weekend.</p>
+        <p><strong>Software:</strong> object-oriented C++ package with embedded Python and Abaqus integration that generates models of 10,000–100,000 elements.</p>
+        <div class="refs">
+          <a href="https://www.oedigital.com/news/445124-how-to-improve-plate-mudmat-design-efficiency-and-quality">Offshore Engineer article</a><a href="https://www.offshore-mag.com/subsea/article/16755186/buckling-analysis-optimizes-mudmat-design">Offshore magazine interview</a><a href="docs/fw-news-mudmatician.pdf">FW News article (PDF)</a>
+        </div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2001 – 2005</div>
+      <div>
+        <h3>OpenCFD: open-source mesh generator</h3>
+        <div class="org">Development lead · Texas A&amp;M Turbomachinery Laboratory</div>
+        <p><strong>Engineering:</strong> mesh generation for computational fluid dynamics, used in turbomachinery flow studies.</p>
+        <p><strong>Software:</strong> open-source C++ unstructured mesh generator with embedded Python and CGNS output.</p>
+        <div class="refs"><a href="https://sourceforge.net/projects/opencfd/">OpenCFD on SourceForge</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2001 – 2005</div>
+      <div>
+        <h3>SRICOS-EFA bridge-scour program interface</h3>
+        <div class="org">Texas A&amp;M University</div>
+        <p><strong>Engineering:</strong> SRICOS-EFA predicts bridge scour, the erosion of soil around bridge foundations by flowing water.</p>
+        <p><strong>Software:</strong> built the Visual C++ interface, later reused in another Texas A&amp;M research code.</p>
+        <div class="refs"><a href="https://izw.baw.de/publikationen/tc213/0/key%206.pdf">Paper (PDF)</a></div>
+      </div>
+    </div>
+
+    <h4 class="sub">Distributed systems</h4>
+    <div class="item">
+      <div class="when">2003</div>
+      <div>
+        <h3>Mailing Guru: web-based shipping broker</h3>
+        <div class="org">CPSC 689 project, team of five, supervised by Bjarne Stroustrup · <a href="https://www.tamu.edu/">Texas A&amp;M University</a></div>
+        <p>An early e-business application designed to help customers choose a mailing service by cost, distance, delivery time and package weight, then place, update and track orders.</p>
+        <ul>
+          <li>Three-tier design: web and Java clients, a J2EE business tier (JSP and EJB) for users, orders and credit card validation, and MySQL databases.</li>
+          <li>Version 1.0 ran across separate machines and connected the Java broker to a C++ mailing-service server through CORBA.</li>
+          <li>Made CORBA products from two vendors, Borland VisiBroker and Sun, work together by using a shared naming service.</li>
+        </ul>
+        <div class="tags"><span class="tag">J2EE</span><span class="tag">EJB / JSP</span><span class="tag">CORBA</span><span class="tag">C++</span><span class="tag">MySQL</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Jinming Xu · <a href="https://www.linkedin.com/in/jinmingxu/">LinkedIn</a> · <a href="hobbies.html">Hobbies</a></div>
+</footer>
+
+</body>
+</html>

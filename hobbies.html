@@ -6,16 +6,81 @@
 <title>Hobbies — Jinming Xu</title>
 <meta name="description" content="Jinming Xu outside work: sourdough, Peking duck and other recipes, lawn mowers and robotics.">
 <link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
 </head>
 <body>
 
-<nav>
+<nav aria-label="Main">
   <div class="wrap">
     <a class="brand" href="index.html">Jinming Xu</a>
-    <a href="#kitchen">Kitchen</a>
-    <a href="#lawns">Lawn mowers</a>
-    <a href="#workshop">Robotics</a>
-    <a href="index.html">← Main site</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li>
+        <a href="experience.html">Experience</a>
+        <button type="button" aria-label="Experience submenu" aria-expanded="false" aria-controls="sub-experience"></button>
+        <ul class="submenu" id="sub-experience">
+          <li><a href="experience.html#robotics">Robotics &amp; Autonomous Systems</a></li>
+          <li><a href="experience.html#mechanical">Multiphysics &amp; Mechanical Systems</a></li>
+          <li><a href="experience.html#power">Power Electronics &amp; Electrification</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="projects.html">Projects</a>
+        <button type="button" aria-label="Projects submenu" aria-expanded="false" aria-controls="sub-projects"></button>
+        <ul class="submenu" id="sub-projects">
+          <li><a href="projects.html#projects-robotics">Robotics</a></li>
+          <li><a href="projects.html#projects-controls">Controls</a></li>
+          <li><a href="projects.html#projects-software">Engineering &amp; Software</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="credentials.html">Credentials</a>
+        <button type="button" aria-label="Credentials submenu" aria-expanded="false" aria-controls="sub-credentials"></button>
+        <ul class="submenu" id="sub-credentials">
+          <li><a href="credentials.html#education">Education</a></li>
+          <li><a href="credentials.html#licenses">Licenses</a></li>
+          <li><a href="credentials.html#certificates">Certificates</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="publications.html">Publications</a>
+        <button type="button" aria-label="Publications submenu" aria-expanded="false" aria-controls="sub-publications"></button>
+        <ul class="submenu" id="sub-publications">
+          <li><a href="publications.html#papers">Papers</a></li>
+          <li><a href="publications.html#patents">Patents</a></li>
+          <li><a href="publications.html#books">Books</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="press.html">Press</a>
+        <button type="button" aria-label="Press submenu" aria-expanded="false" aria-controls="sub-press"></button>
+        <ul class="submenu" id="sub-press">
+          <li><a href="press.html#interview">Interview</a></li>
+          <li><a href="press.html#recognition">Recognition</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="service.html">Service</a>
+        <button type="button" aria-label="Service submenu" aria-expanded="false" aria-controls="sub-service"></button>
+        <ul class="submenu" id="sub-service">
+          <li><a href="service.html#volunteering">Volunteering</a></li>
+          <li><a href="service.html#peer-review">Peer Review</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="offerings.html">Offerings</a>
+        <button type="button" aria-label="Offerings submenu" aria-expanded="false" aria-controls="sub-offerings"></button>
+        <ul class="submenu" id="sub-offerings">
+          <li><a href="offerings.html#consulting">Consulting</a></li>
+          <li><a href="offerings.html#pcb">PCB</a></li>
+          <li><a href="offerings.html#offer-books">Books</a></li>
+          <li><a href="offerings.html#flashcards">Flashcards</a></li>
+        </ul>
+      </li>
+    </ul>
+    <button class="search-btn" type="button" aria-label="Search" title="Search">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.9-3.9"/></svg>
+    </button>
   </div>
 </nav>
 
@@ -23,6 +88,11 @@
   <div class="wrap">
     <h1>Hobbies</h1>
     <p class="lede">Outside of engineering: bread, cooking and lawn mowers.</p>
+    <div class="links">
+      <a class="btn" href="#kitchen">Kitchen</a>
+      <a class="btn" href="#lawns">Lawn mowers</a>
+      <a class="btn" href="#workshop">Robotics</a>
+    </div>
   </div>
 </header>
 
@@ -91,7 +161,7 @@
       <h2 style="font-size:1.3rem">GrassVIO</h2>
       <p>Most robotic mowers rely on expensive sensor suites. With a team at UW–Madison, I tested whether a low-cost camera and IMU alone could navigate across grass, which is one of the hardest surfaces for computer vision.</p>
       <div class="links">
-        <a class="btn primary" href="index.html#grassvio">Read about GrassVIO</a>
+        <a class="btn primary" href="projects.html#grassvio">Read about GrassVIO</a>
         <a class="btn" href="https://youtu.be/1yMPMNlYTVw">Watch the video</a>
       </div>
     </div>
@@ -104,7 +174,7 @@
     <h2>Robotics workshop</h2>
     <p class="intro">Since 2017 I've mentored student robotics teams in Troy, Michigan, and some of the boards I build for them have turned into serious engineering projects.</p>
     <div class="links">
-      <a class="btn" href="index.html#robotics">See the robotics work</a>
+      <a class="btn" href="projects.html#projects-robotics">See the robotics work</a>
     </div>
   </div>
 </section>
