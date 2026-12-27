@@ -59,7 +59,7 @@
   // ---------- Search ----------
   // To make another page searchable, add it here.
   const PAGES = ['experience.html', 'projects.html', 'credentials.html', 'publications.html',
-    'press.html', 'service.html', 'offerings.html', 'hobbies.html'];
+    'press.html', 'service.html', 'offerings.html'];
   // GitHub Pages also serves pages without the .html ending.
   const here = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') + '.html';
   const clean = s => s.replace(/\s+/g, ' ').trim();
